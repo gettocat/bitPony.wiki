@@ -99,3 +99,34 @@ var res = stack.getResult();//will return Buffer object
 ```
 
 ### reader/writer
+Reader and Writer object can be used to parse types instantly from buffer.
+
+```javascript
+//read
+var stream = new bitPony.reader(buffer_object);
+
+var results = [];
+//read uint32,char[32],var_string, var_int and put results in array 
+var res = stream.uint32(0);
+result.push(res.result);
+res = stream.char(32, res.offset);
+result.push(res.result);
+res = stream.string(res.offset);
+result.push(res.result);
+res = stream.var_int(res.offset);
+result.push(res.result);
+```
+
+```javascript
+//write
+var stream = new bitPony.writer(buffer_object);
+stream.uint32(1, true);//true means - append to buffer, if false - need to use res.result as buffer and append to prev, like in read stream
+stream.vector_tx_in(tx.in, true);
+stream.vector_tx_out(tx.out, true);
+stream.uint32(tx.lock_time, true);
+
+stream.getBuffer() //return buffer object
+```
+
+
+
