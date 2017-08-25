@@ -1,1 +1,1 @@
-Welcome to the bitPony wiki!
+[get started](https://github.com/gettocat/bitPony/wiki/0-Get-started)
