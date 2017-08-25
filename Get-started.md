@@ -46,8 +46,56 @@ var buffer = bitPony[type].write(param1, params2, ...);
 * header
 * block
 
-### usage
+## usage
 This library have 3 type of usage:
 * default, as function
 * stack reader/writer
 * read\write from buffer
+
+### default
+```javascript
+//default usage
+//read buffer
+var object = bitPony[type].read(buffer)
+
+//write to buffer
+var buffer = bitPony[type].write(param1, params2, ...);
+```
+
+### stack reader/writer
+Stack reader can be used with stack script. You can make own package using script language. **Stack rw do not implementing extending types!**
+example of usage:
+
+```javascript
+//read
+
+var script = {
+'version': 'uint32',
+'in_count': 'var_int',
+'in_first': 'tx_in',
+'out_count': 'var_int',
+'out_first': 'tx_out',
+'out_second': 'tx_out',
+'lock_time': 'uint32',
+};
+
+var stack = new bitPony.stackReader(buffer, script)
+var res = stack.getResult();//return object with keys from script and parsed values
+```
+
+```javascript
+//write
+var script = [
+    ['uint32', b.version],//type, param1,param2,...(if have)
+    ['hash', b.prev_block],
+    ['hash', b.merkle_root],
+    ['uint32', b.timestamp],
+    ['uint32', b.bits],
+    ['uint32', b.nonce],
+    ['var_int', 0]
+];
+var stack = new bitPony.stackWriter(buff, script);
+var res = stack.getResult();//will return Buffer object
+```
+
+### reader/writer
