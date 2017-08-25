@@ -99,7 +99,7 @@ var res = stack.getResult();//will return Buffer object
 ```
 
 ### reader/writer stream
-Reader and Writer object can be used to parse types instantly from buffer.
+Reader and Writer object can be used to parse types instantly from buffer. **Stack rw do not implementing extending types!**
 
 ```javascript
 //read
