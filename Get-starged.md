@@ -17,4 +17,31 @@ Require library:
 var bitPony = require('bitpony')
 ```
 
+```javascript
+//default usage
+//read buffer
+var object = bitPony[type].read(buffer)
 
+//write to buffer
+var buffer = bitPony[type].write(param1, params2, ...);
+```
+
+## Available Types
+### Simple types
+* uint8
+* uint16
+* uint32
+* uint64
+
+### Bitcoin primitives
+* var_int
+* char
+* string
+* hash
+
+### Compound types
+* tx_in
+* tx_out
+* tx
+* header
+* block
