@@ -45,3 +45,9 @@ var buffer = bitPony[type].write(param1, params2, ...);
 * tx
 * header
 * block
+
+### usage
+This library have 3 type of usage:
+* default, as function
+* stack reader/writer
+* read\write from buffer
