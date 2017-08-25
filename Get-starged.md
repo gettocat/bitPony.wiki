@@ -1,6 +1,5 @@
 Require library: 
-````javascript
+```javascript
 var bitPony = require('bitpony')
-
 ```
 
