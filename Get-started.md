@@ -98,7 +98,7 @@ var stack = new bitPony.stackWriter(buff, script);
 var res = stack.getResult();//will return Buffer object
 ```
 
-### reader/writer
+### reader/writer stream
 Reader and Writer object can be used to parse types instantly from buffer.
 
 ```javascript
